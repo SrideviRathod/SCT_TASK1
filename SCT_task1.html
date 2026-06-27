@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillCraft Technology | Professional Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Core Theme Configurations --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #ecf0f1;
+            line-height: 1.6;
+        }
+
+        /* --- Interactive Glassmorphic Navigation --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            z-index: 1000;
+            transition: all 0.4s ease-in-out;
+            background-color: transparent;
+        }
+
+        /* Triggered dynamically via JS on Scroll */
+        .navbar.scrolled {
+            padding: 15px 8%;
+            background: rgba(11, 12, 16, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #64ffda;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        /* Nav link hover slide-line interaction */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #64ffda;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Layout Global Structures --- */
+        section {
+            padding: 120px 8% 80px 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header {
+            max-width: 600px;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .section-desc {
+            color: #8892b0;
+            font-size: 1.1rem;
+        }
+
+        /* --- Hero Section Look --- */
+        #home {
+            background: radial-gradient(circle at 80% 20%, rgba(100, 255, 218, 0.05) 0%, transparent 50%), #0b0c10;
+        }
+
+        #home h1 {
+            font-size: 3.8rem;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #ffffff 50%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #home p {
+            font-size: 1.25rem;
+            color: #8892b0;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #64ffda;
+            color: #0b0c10;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.15);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(100, 255, 218, 0.3);
+        }
+
+        /* --- Course Catalog Grid --- */
+        #services {
+            background-color: #112240;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .course-card {
+            background: #0b0c10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #64ffda, #00b4d8);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(100, 255, 218, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-card:hover::before {
+            opacity: 1;
+        }
+
+        .course-badge {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 4px 12px;
+            background: rgba(100, 255, 218, 0.1);
+            color: #64ffda;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-card h3 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .course-card p {
+            color: #8892b0;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #a8b2d1;
+        }
+
+        /* --- About Section Look --- */
+        #about { background-color: #0b0c10; }
+
+        /* --- Premium Split-Screen Contact Section --- */
+        #contact {
+            background-color: #112240;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: #8892b0;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(100, 255, 218, 0.08);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #64ffda;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .info-text h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64ffda;
+            margin-bottom: 2px;
+        }
+
+        .info-text p {
+            margin: 0;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        /* Contact Interactive Form Layer */
+        .contact-form {
+            background: #0b0c10;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #a8b2d1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Subtle glow outline behavior when filling form fields */
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: #64ffda;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 12px rgba(100, 255, 218, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 20px 5%; }
+            .navbar.scrolled { padding: 15px 5%; }
+            .nav-links { gap: 20px; }
+            #home h1 { font-size: 2.8rem; }
+            section { padding: 100px 5% 60px 5%; }
+            .contact-form { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">Skill<span>Craft</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Courses</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Master Your Next Tech Leap</h1>
+        <p>Advance your career profile with specialized development frameworks built entirely to handle real-world deployment scales.</p>
+        <div>
+            <a href="#services" class="btn-primary">Browse Catalog</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header">
+            <span style="color: #64ffda; text-transform: uppercase; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; display: block; margin-bottom: 10px;">Our Services</span>
+            <h2 class="section-title">Specialized Curriculum</h2>
+            <p class="section-desc">Acquire critical engineering competencies through structured high-impact interactive course designs.</p>
+        </div>
+
+        <div class="course-grid">
+            <div class="course-card">
+                <div>
+                    <span class="course-badge">Front-End</span>
+                    <h3>Advanced React Architecture</h3>
+                    <p>Build scalable single-page systems utilizing state hooks, modern caching layer design strategies, and dynamic performance fine-tuning.</p>
+                </div>
+                <div class="course-meta">
+                    <span>⏱ 6 Weeks</span>
+                    <span style="color: #64ffda;">Advanced</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div>
+                    <span class="course-badge">UI/UX Layout</span>
+                    <h3>Interactive CSS & Animation</h3>
+                    <p>Master fluid structural transformations, custom keyframe timelines, structural layouts using grid/flexbox mechanisms, and responsive engineering assets.</p>
+                </div>
+                <div class="course-meta">
+                    <span>⏱ 4 Weeks</span>
+                    <span style="color: #00b4d8;">Intermediate</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div>
+                    <span class="course-badge">Data Systems</span>
+                    <h3>Backend Logic & API Modeling</h3>
+                    <p>Develop rapid runtime server logic channels handling cross-origin routing protocols and efficient data query layers.</p>
+                </div>
+                <div class="course-meta">
+                    <span>⏱ 8 Weeks</span>
+                    <span style="color: #64ffda;">Advanced</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Our Mission</h2>
+        <p class="section-desc">SkillCraft is engineered to supply career professionals and digital builders with the technical assets required to excel in modern enterprise software ecosystems.</p>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <span style="color: #64ffda; text-transform: uppercase; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; display: block; margin-bottom: 10px;">Connect</span>
+            <h2 class="section-title">Initiate Interaction</h2>
+            <p class="section-desc">Have questions about enrollment timelines or custom group packages? Send us a brief message.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's talk logistics</h3>
+                <p>Our academic coordinators are standing by to guide you through course selection, structural syllabi evaluations, and custom career paths.</p>
+                
+                <div class="info-details">
+                    <div class="info-item">
+                        <div class="info-icon">✉</div>
+                        <div class="info-text">
+                            <h4>Email Support</h4>
+                            <p>admissions@skillcraft.edu</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>HQ Location</h4>
+                            <p>Tech District, Suite 402</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⏱</div>
+                        <div class="info-text">
+                            <h4>Operational Hours</h4>
+                            <p>Mon - Fri, 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message successfully logged!');">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required placeholder="e.g., Alex Carter">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">How can we help?</label>
+                    <textarea id="message" required placeholder="Detail your operational or course queries..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
